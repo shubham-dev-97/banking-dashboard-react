@@ -27,6 +27,7 @@ import TransactionChart from './Dashboard/TransactionChart';
 import test from './Dashboard/Test';
 
 const Home: React.FC = () => {
+    const username = localStorage.getItem("username") || "Admin";
   const [summary, setSummary] = useState<FinancialSummary | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -126,7 +127,7 @@ const Home: React.FC = () => {
       {/* Header Section */}
       <Box sx={{ mb: 4 }}>
         <Typography variant="h4" gutterBottom sx={{ fontWeight: 'bold' }}>
-          Good {timeOfDay}, Banking Admin
+          Good {timeOfDay},{username}
         </Typography>
         <Typography variant="subtitle1" color="text.secondary" sx={{ mb: 2 }}>
           Real-time financial insights and performance metrics
